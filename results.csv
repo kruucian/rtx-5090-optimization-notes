@@ -1,0 +1,31 @@
+domain,model,workload,metric,statistic,unit,baseline,variant,before,after,speedup_x
+LLM,Qwen3-VL-4B-Instruct,512 text tokens,first token,median,ms,eager with workspace setup,CUDA Graph with workspace reuse,19.6541,5.9261,3.317
+LLM,Qwen3-VL-4B-Instruct,fixed hidden states,vocabulary selection,median,us,BF16 head,W4A8 shortlist with BF16 rescore,500.1813,157.1996,3.182
+LLM,Qwen3-VL-8B-Instruct,512 text tokens,first token,median,ms,eager with workspace setup,CUDA Graph with workspace reuse,21.4085,8.8642,2.415
+LLM,Qwen3-VL-8B-Instruct,fixed hidden states,vocabulary selection,median,us,BF16 head,W4A8 shortlist with BF16 rescore,782.4369,234.7783,3.333
+LLM,Qwen4-35B-A3B DF4,512 generated tokens,decode throughput,median,tokens/s,DFlash 2,MTP,516.4,522.95,1.013
+LLM,Qwen4-35B-A3B DF4,512 generated tokens,first content,median,ms,DFlash 2,MTP,92.9485,98.6745,0.942
+VL,Qwen3-VL-4B-Instruct,RealWorldQA 765 replies,reply time,sum,s,HF BF16,5090gemm-VL Chat,191.3549,26.8898,7.116
+VL,Qwen3-VL-4B-Instruct,RealWorldQA 765 replies,exact match,rate,percent,HF BF16,5090gemm-VL Chat,71.634,69.6732,
+VL,Qwen3-VL-4B-Instruct,RealWorldQA 765 replies,allocated memory,peak,GiB,HF BF16,5090gemm-VL Chat,8.9351,4.3128,
+VL,Qwen3-VL-8B-Instruct,RealWorldQA 765 replies,reply time,sum,s,HF BF16,5090gemm-VL Chat,259.3861,44.494,5.830
+VL,Qwen3-VL-8B-Instruct,RealWorldQA 765 replies,exact match,rate,percent,HF BF16,5090gemm-VL Chat,69.281,68.6275,
+VL,Qwen3-VL-8B-Instruct,RealWorldQA 765 replies,allocated memory,peak,GiB,HF BF16,5090gemm-VL Chat,17.0634,8.3862,
+VL,Qwen3-VL-4B-Instruct,POPE adversarial 3000 questions,first-token decisions,sum,s,one question per call,six questions per image,28.51,14.57,1.957
+VL,Qwen3-VL-4B-Instruct,POPE adversarial 3000 questions,first-token decisions,sum,s,one question per call,six per image sorted by grid,28.51,13.67,2.086
+VL,Qwen4-35B-A3B DF4,12 frames per clip,patch preparation and encoding,median,ms,baseline vision,optimized vision,55.72,34.4745,1.616
+VL,Qwen4-35B-A3B DF4,image input and 512 output tokens,first content,median,ms,baseline vision,optimized vision,372.209,204.996,1.816
+VL,Qwen4-35B-A3B DF4,image input and 512 output tokens,complete response,median,ms,baseline vision,optimized vision,1392.607,1227.338,1.135
+VL,Qwen4-35B-A3B DF4,video input and 512 output tokens,first content,median,ms,baseline vision,optimized vision,717.4205,489.3565,1.466
+VL,Qwen4-35B-A3B DF4,video input and 512 output tokens,complete response,median,ms,baseline vision,optimized vision,1889.936,1633.383,1.157
+Diffusion,Krea 2 Turbo FP8,768x1024 8 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,40.487,25.11,1.612
+Diffusion,Krea 2 Turbo FP8,1024x1024 8 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,52.488,34.097,1.539
+Diffusion,Ideogram 4.6 ConvRot INT8,768x1024 12 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,30.93,24.337,1.271
+Diffusion,Ideogram 4.6 ConvRot INT8,1024x1024 12 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,37.075,30.612,1.211
+Diffusion,Ideogram 4.6 merged BF16,768x1024 12 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,51.024,36.707,1.390
+Diffusion,Ideogram 4.6 merged BF16,1024x1024 12 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,66.658,47.583,1.401
+Diffusion,Krea 2 Turbo FP8,12 renders,text encoder only,median,ms,SM120 pipeline,additional text encoder graph,81.2,50.8,1.598
+Training,Krea 2 BF16 LoRA,250 updates and one checkpoint,training interval,elapsed,s,40 percent CPU offload,resident BF16 and SM120,666.8536,365.3997,1.825
+Training,Krea 2 BF16 LoRA,250 updates and one checkpoint,training interval,elapsed,s,40 percent CPU offload,plus MLP reuse,666.8536,356.8954,1.868
+Training,Krea 2 BF16 LoRA,250 updates and one checkpoint,training interval,elapsed,s,40 percent CPU offload,plus text bucketing optimizer and checkpoint I/O,666.8536,312.1354,2.136
+Training,Krea 2 BF16 LoRA,250 updates and one checkpoint,interval with reload validation,elapsed,s,40 percent CPU offload,combined optimizations,670.5864,312.7071,2.144
