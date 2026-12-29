@@ -1,31 +1,103 @@
-domain,model,workload,metric,statistic,unit,baseline,variant,before,after,speedup_x
-LLM,Qwen3-VL-4B-Instruct,512 text tokens,first token,median,ms,eager with workspace setup,CUDA Graph with workspace reuse,19.6541,5.9261,3.317
-LLM,Qwen3-VL-4B-Instruct,fixed hidden states,vocabulary selection,median,us,BF16 head,W4A8 shortlist with BF16 rescore,500.1813,157.1996,3.182
-LLM,Qwen3-VL-8B-Instruct,512 text tokens,first token,median,ms,eager with workspace setup,CUDA Graph with workspace reuse,21.4085,8.8642,2.415
-LLM,Qwen3-VL-8B-Instruct,fixed hidden states,vocabulary selection,median,us,BF16 head,W4A8 shortlist with BF16 rescore,782.4369,234.7783,3.333
-LLM,Qwen4-35B-A3B DF4,512 generated tokens,decode throughput,median,tokens/s,DFlash 2,MTP,516.4,522.95,1.013
-LLM,Qwen4-35B-A3B DF4,512 generated tokens,first content,median,ms,DFlash 2,MTP,92.9485,98.6745,0.942
-VL,Qwen3-VL-4B-Instruct,RealWorldQA 765 replies,reply time,sum,s,HF BF16,5090gemm-VL Chat,191.3549,26.8898,7.116
-VL,Qwen3-VL-4B-Instruct,RealWorldQA 765 replies,exact match,rate,percent,HF BF16,5090gemm-VL Chat,71.634,69.6732,
-VL,Qwen3-VL-4B-Instruct,RealWorldQA 765 replies,allocated memory,peak,GiB,HF BF16,5090gemm-VL Chat,8.9351,4.3128,
-VL,Qwen3-VL-8B-Instruct,RealWorldQA 765 replies,reply time,sum,s,HF BF16,5090gemm-VL Chat,259.3861,44.494,5.830
-VL,Qwen3-VL-8B-Instruct,RealWorldQA 765 replies,exact match,rate,percent,HF BF16,5090gemm-VL Chat,69.281,68.6275,
-VL,Qwen3-VL-8B-Instruct,RealWorldQA 765 replies,allocated memory,peak,GiB,HF BF16,5090gemm-VL Chat,17.0634,8.3862,
-VL,Qwen3-VL-4B-Instruct,POPE adversarial 3000 questions,first-token decisions,sum,s,one question per call,six questions per image,28.51,14.57,1.957
-VL,Qwen3-VL-4B-Instruct,POPE adversarial 3000 questions,first-token decisions,sum,s,one question per call,six per image sorted by grid,28.51,13.67,2.086
-VL,Qwen4-35B-A3B DF4,12 frames per clip,patch preparation and encoding,median,ms,baseline vision,optimized vision,55.72,34.4745,1.616
-VL,Qwen4-35B-A3B DF4,image input and 512 output tokens,first content,median,ms,baseline vision,optimized vision,372.209,204.996,1.816
-VL,Qwen4-35B-A3B DF4,image input and 512 output tokens,complete response,median,ms,baseline vision,optimized vision,1392.607,1227.338,1.135
-VL,Qwen4-35B-A3B DF4,video input and 512 output tokens,first content,median,ms,baseline vision,optimized vision,717.4205,489.3565,1.466
-VL,Qwen4-35B-A3B DF4,video input and 512 output tokens,complete response,median,ms,baseline vision,optimized vision,1889.936,1633.383,1.157
-Diffusion,Krea 2 Turbo FP8,768x1024 8 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,40.487,25.11,1.612
-Diffusion,Krea 2 Turbo FP8,1024x1024 8 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,52.488,34.097,1.539
-Diffusion,Ideogram 4.6 ConvRot INT8,768x1024 12 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,30.93,24.337,1.271
-Diffusion,Ideogram 4.6 ConvRot INT8,1024x1024 12 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,37.075,30.612,1.211
-Diffusion,Ideogram 4.6 merged BF16,768x1024 12 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,51.024,36.707,1.390
-Diffusion,Ideogram 4.6 merged BF16,1024x1024 12 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,66.658,47.583,1.401
-Diffusion,Krea 2 Turbo FP8,12 renders,text encoder only,median,ms,SM120 pipeline,additional text encoder graph,81.2,50.8,1.598
-Training,Krea 2 BF16 LoRA,250 updates and one checkpoint,training interval,elapsed,s,40 percent CPU offload,resident BF16 and SM120,666.8536,365.3997,1.825
-Training,Krea 2 BF16 LoRA,250 updates and one checkpoint,training interval,elapsed,s,40 percent CPU offload,plus MLP reuse,666.8536,356.8954,1.868
-Training,Krea 2 BF16 LoRA,250 updates and one checkpoint,training interval,elapsed,s,40 percent CPU offload,plus text bucketing optimizer and checkpoint I/O,666.8536,312.1354,2.136
-Training,Krea 2 BF16 LoRA,250 updates and one checkpoint,interval with reload validation,elapsed,s,40 percent CPU offload,combined optimizations,670.5864,312.7071,2.144
+domain,model,workload,metric,statistic,unit,baseline,variant,before,after,speedup_x,feature_id,evidence
+LLM,Qwen3-VL-4B-Instruct,512 text tokens,first token,median,ms,eager with workspace setup,CUDA Graph with workspace reuse,19.6541,5.9261,3.317,L02,combined
+LLM,Qwen3-VL-8B-Instruct,512 text tokens,first token,median,ms,eager with workspace setup,CUDA Graph with workspace reuse,21.4085,8.8642,2.415,L02,combined
+LLM,Qwen3-VL-4B-Instruct,128 tokens per request,effective language throughput,median,TFLOPS,batch 1,batch 8,284.924048,853.827427,2.997,L03,direct
+LLM,Qwen3-VL-4B-Instruct,128 tokens per request,first token classification,rate from median,items/s,batch 1,batch 2,262.006446,457.38331,1.746,L04,direct
+LLM,Qwen3-VL-4B-Instruct,128 tokens per request,first token classification,rate from median,items/s,batch 1,batch 4,262.006446,682.326049,2.604,L04,direct
+LLM,Qwen3-VL-4B-Instruct,128 tokens per request,first token classification,rate from median,items/s,batch 1,batch 8,262.006446,881.057268,3.363,L04,direct
+LLM,Qwen3-VL-4B-Instruct,128 tokens per request,first token classification,rate from median,items/s,batch 1,batch 16,262.006446,965.047196,3.683,L04,direct
+LLM,Qwen3-VL-4B-Instruct,fixed hidden states,vocabulary selection,median,us,BF16 head,INT8 shortlist with BF16 rescore,500.181345,270.930046,1.846,L05,direct
+LLM,Qwen3-VL-8B-Instruct,fixed hidden states,vocabulary selection,median,us,BF16 head,INT8 shortlist with BF16 rescore,782.436909,417.164289,1.876,L05,direct
+LLM,Qwen3-VL-4B-Instruct,fixed hidden states,vocabulary selection,median,us,BF16 head,W4A8 shortlist with BF16 rescore,500.1813,157.1996,3.182,L06,direct
+LLM,Qwen3-VL-8B-Instruct,fixed hidden states,vocabulary selection,median,us,BF16 head,W4A8 shortlist with BF16 rescore,782.4369,234.7783,3.333,L06,direct
+LLM,Qwen3-VL-4B-Instruct,fixed hidden states,vocabulary selection,median,us,INT8 shortlist with BF16 rescore,W4A8 shortlist with BF16 rescore,270.930046,157.199591,1.723,L06,direct
+LLM,Qwen3-VL-4B-Instruct,greedy output head,extra memory,size,MiB,INT8 shortlist,W4A8 shortlist,394.121094,208.652344,,L06,direct
+LLM,Qwen3-VL-8B-Instruct,fixed hidden states,vocabulary selection,median,us,INT8 shortlist with BF16 rescore,W4A8 shortlist with BF16 rescore,417.164289,234.778258,1.777,L06,direct
+LLM,Qwen3-VL-8B-Instruct,greedy output head,extra memory,size,MiB,INT8 shortlist,W4A8 shortlist,630.59375,333.84375,,L06,direct
+LLM,Qwen3-VL-4B-Instruct,English fixed continuation,decode throughput,median,tokens/s,native,cudaMallocAsync,470.363038,483.422802,1.028,L07,direct
+LLM,Qwen3-VL-4B-Instruct,Korean fixed continuation,decode throughput,median,tokens/s,native,cudaMallocAsync,484.666368,483.998408,0.999,L07,direct
+LLM,Qwen3-VL-4B-Instruct,Chinese fixed continuation,decode throughput,median,tokens/s,native,cudaMallocAsync,484.302746,485.103963,1.002,L07,direct
+LLM,Qwen4-35B-A3B DF4,DFlash 2 with 512 generated tokens,decode throughput,median,tokens/s,SSD with row cache,RAM resident PLE,431.5,516.65,1.197,L08,observation
+LLM,Qwen4-35B-A3B DF4,DFlash 2 with 512 generated tokens,complete response,median,ms,SSD with row cache,RAM resident PLE,1308.555,1097.244,1.193,L08,observation
+LLM,Qwen4-35B-A3B DF4,512 generated tokens,decode throughput,median,tokens/s,DFlash 2,MTP,516.4,522.95,1.013,L09,direct
+LLM,Qwen4-35B-A3B DF4,512 generated tokens,first content,median,ms,DFlash 2,MTP,92.9485,98.6745,0.942,L09,direct
+VL,Qwen3-VL-4B-Instruct,640x480 photo,CPU preparation,median,ms,original processor,layout reuse and GPU rearrangement,6.6045,0.3167,20.854,V01,combined
+VL,Qwen3-VL-4B-Instruct,16 frames at 320x240,CPU preparation,median,ms,original processor,layout reuse and GPU rearrangement,26.3714,2.2582,11.678,V01,combined
+VL,Qwen3-VL-4B-Instruct,RealWorldQA 765 questions,first token,sum,s,prior accelerated chat,integer resize and template reuse,33.967498,26.899553,1.263,V02,combined
+VL,Qwen3-VL-4B-Instruct,RealWorldQA 583 resized inputs,first token,sum,s,prior accelerated chat,integer resize and template reuse,24.584198,18.646154,1.318,V02,combined
+VL,Qwen3-VL-4B-Instruct,RealWorldQA 765 questions,up to 16 tokens,sum,s,prior accelerated chat,integer resize and template reuse,36.000162,29.275665,1.230,V02,combined
+VL,Qwen3-VL-4B-Instruct,896x896 photo,forward to CPU logits,median,ms,BF16 vision,mixed precision vision,26.7377,18.4498,1.449,V03,direct
+VL,Qwen3-VL-4B-Instruct,16 frames at 448x320,forward to CPU logits,median,ms,BF16 vision,mixed precision vision,32.0092,23.9898,1.334,V03,direct
+VL,Qwen3-VL-4B-Instruct,POPE adversarial 3000 questions,first-token decisions,sum,s,one question per call,six questions per image,28.51,14.57,1.957,V04,combined
+VL,Qwen3-VL-4B-Instruct,POPE adversarial 3000 questions,first-token decisions,sum,s,one question per call,six per image sorted by grid,28.51,13.67,2.086,V05,combined
+VL,Qwen3-VL-4B-Instruct,POPE adversarial 3000 questions,first-token decisions,sum,s,six questions per image,six per image sorted by grid,14.57,13.67,1.066,V05,direct
+VL,Qwen4-35B-A3B DF4,512x320 photo,vision encoder,median,ms,host FP32 patches eager,GPU RGB8 patches and graph,6.3646,5.3171,1.197,V06,combined
+VL,Qwen4-35B-A3B DF4,512x320 frame pair,vision encoder,median,ms,host FP32 patches eager,GPU RGB8 patches and graph,6.5526,5.4218,1.209,V06,combined
+VL,Qwen4-35B-A3B DF4,320x512 frame pair,vision encoder,median,ms,host FP32 patches eager,GPU RGB8 patches and graph,6.5383,5.4228,1.206,V06,combined
+VL,Qwen4-35B-A3B DF4,12 frames per clip,patch preparation and encoding,median,ms,baseline vision,optimized vision,55.72,34.4745,1.616,V07,combined
+VL,Qwen4-35B-A3B DF4,1080p sample 60 frames,video decode,median,ms,CPU,NVDEC,572.512,457.4,1.252,V08,direct
+VL,Qwen4-35B-A3B DF4,short clips at 512x320,video decode,median,ms,CPU,NVDEC,8.443,45.3645,0.186,V08,direct
+Diffusion,Krea 2 Turbo FP8,12 renders,text encoder only,median,ms,SM120 pipeline,additional text encoder graph,81.2,50.8,1.598,D01,direct
+Diffusion,Ideogram 4.6 ConvRot INT8,12 renders,text encoder only,median,ms,SM120 pipeline,additional text encoder graph,96.0978,60.29525,1.594,D01,direct
+Diffusion,Krea 2 BF16 LoRA,8 calls with fixed inputs,text refinement and MLP forward,median,ms,compute each call,compute once and reuse 7 times,41.290655,15.983935,2.583,D02,direct
+Diffusion,Krea 2 Turbo FP8,768x1024,large FP8 products,median,ms,existing SM120 kernels,extra shape specific kernels,587.199104,574.481184,1.022,D03,direct
+Diffusion,Krea 2 Turbo FP8,1024x1024,large FP8 products,median,ms,existing SM120 kernels,extra shape specific kernels,764.776894,754.711741,1.013,D03,direct
+Diffusion,Krea 2 Turbo FP8,48 matched renders,time through PNG save,sum,s,existing SM120 kernels,extra shape specific kernels,119.434676,119.017085,1.004,D03,direct
+Diffusion,Krea 2 Turbo FP8,64 mixed renders,time through PNG save,sum,s,existing SM120 kernels,extra shape specific kernels,162.953319,166.713081,0.977,D03,direct
+Diffusion,Ideogram 4.6 ConvRot INT8,768x1024,large INT8 products,median,ms,existing SM120 kernels,extra shape specific kernels,930.969055,856.334624,1.087,D04,direct
+Diffusion,Ideogram 4.6 ConvRot INT8,1024x1024,large INT8 products,median,ms,existing SM120 kernels,extra shape specific kernels,1224.387649,1202.654208,1.018,D04,direct
+Diffusion,Ideogram 4.6 ConvRot INT8,48 matched renders,time through PNG save,sum,s,existing SM120 kernels,extra shape specific kernels,107.959804,106.944397,1.009,D04,direct
+Diffusion,Ideogram 4.6 ConvRot INT8,64 mixed renders,time through PNG save,sum,s,existing SM120 kernels,extra shape specific kernels,144.674565,142.284872,1.017,D04,direct
+Diffusion,Ideogram 4.6 merged BF16,768x1024 12 paired renders,time through PNG save,median,s,accelerated BF16 product,unrotated two-term INT8,3.729,3.056,1.220,D05,direct
+Diffusion,Ideogram 4.6 merged BF16,1024x1024 12 paired renders,time through PNG save,median,s,accelerated BF16 product,unrotated two-term INT8,4.9635,3.971,1.250,D05,direct
+Diffusion,Ideogram 4.6 merged BF16,768x1024 12 paired renders,time through PNG save,median,s,convert each time,reuse converted weights,3.06369,2.849145,1.075,D06,direct
+Diffusion,Ideogram 4.6 merged BF16,1024x1024 12 paired renders,time through PNG save,median,s,convert each time,reuse converted weights,3.950093,3.73262,1.058,D06,direct
+Diffusion,Ideogram 4.6 merged BF16,2 sets of 18 renders,startup through verification,sum,s,convert each time,reuse converted weights,190.237206,186.428622,1.020,D06,direct
+Diffusion,Ideogram 4.6 merged BF16,portrait after full refill,redundant conversions,count,weights,original refill policy,revised refill policy,34,0,,D07,check
+Diffusion,Ideogram 4.6 merged BF16,96 paired renders,time through PNG save,sum,s,converted weight cache,cache with row specific kernels,333.038663,302.705657,1.100,D08,direct
+Diffusion,Ideogram 4.6 merged BF16,6 paired full reloads,time through PNG save,median,s,ordinary copy,separate copy stream,5.237944,5.314408,0.986,D09,direct
+Diffusion,Ideogram 4.6 merged BF16,6 paired full reloads,CPU copy calls,median,s,ordinary copy,separate copy stream,1.999855,2.069869,0.966,D09,direct
+Diffusion,Ideogram 4.6 merged BF16,6 paired full reloads,time through PNG save,median,s,ordinary copy,pinned double buffer,5.289697,8.038993,0.658,D10,direct
+Diffusion,Ideogram 4.6 merged BF16,6 paired full reloads,CPU copy calls,median,s,ordinary copy,pinned double buffer,2.00023,1.831905,1.092,D10,direct
+Training,Krea 2 BF16 LoRA,Q projection with recompute,forward recompute backward,median,ms,native,rank 32 kernels,7.445205,6.083083,1.224,T01,direct
+Training,Krea 2 BF16 LoRA,MLP up projection with recompute,forward recompute backward,median,ms,native,rank 32 kernels,20.099349,16.748918,1.200,T01,direct
+Training,Krea 2 BF16 LoRA,MLP down projection with recompute,forward recompute backward,median,ms,native,rank 32 kernels,18.254763,17.116982,1.066,T01,direct
+Training,Krea 2 BF16 LoRA,2560 row attention block,forward recompute backward,median,ms,native,rank 32 on Q gate and output,26.051552,22.149696,1.176,T01,direct
+Training,Krea 2 BF16 LoRA,Q projection with recompute,forward recompute backward,median,ms,native,reuse frozen projection,7.445205,5.921803,1.257,T02,direct
+Training,Krea 2 BF16 LoRA,MLP up projection with recompute,forward recompute backward,median,ms,native,reuse frozen projection,20.099349,15.487307,1.298,T02,direct
+Training,Krea 2 BF16 LoRA,MLP down projection with recompute,forward recompute backward,median,ms,native,reuse frozen projection,18.254763,13.620949,1.340,T02,direct
+Training,Krea 2 BF16 LoRA,Q projection with recompute,forward recompute backward,median,ms,rank 32 and reuse with native linear,rank 32 and reuse with SM120 GEMM,4.486176,4.460395,1.006,T03,direct
+Training,Krea 2 BF16 LoRA,MLP up projection with recompute,forward recompute backward,median,ms,rank 32 and reuse with native linear,rank 32 and reuse with SM120 GEMM,11.552458,11.588192,0.997,T03,direct
+Training,Krea 2 BF16 LoRA,MLP down projection with recompute,forward recompute backward,median,ms,rank 32 and reuse with native linear,rank 32 and reuse with SM120 GEMM,12.241099,11.674709,1.049,T03,direct
+Training,Krea 2 BF16 LoRA,Q RMSNorm and RoPE 48 heads 2560 rows,forward and backward,median,ms,native,fused SM120,2.896085,0.114645,25.261,T04,direct
+Training,Krea 2 BF16 LoRA,K RMSNorm and RoPE 12 heads 2560 rows,forward and backward,median,ms,native,fused SM120,1.243883,0.402251,3.092,T05,direct
+Training,Krea 2 BF16 LoRA,SwiGLU width 16384 2560 rows,forward and backward,median,ms,native,fused SM120,1.526389,0.432875,3.526,T06,direct
+Training,Krea 2 BF16 LoRA,unmasked 1792 tokens 48 to 12 heads,attention forward,median,ms,expand key and value,native GQA,0.498123,0.414837,1.201,T07,direct
+Training,Krea 2 BF16 LoRA,2560 row attention block,forward recompute backward,median,ms,reuse Q and gate,also reuse attention,17.104576,16.87648,1.014,T08,direct
+Training,Krea 2 BF16 LoRA,250 updates and one checkpoint,train loop and save,elapsed,s,resident BF16 and SM120,add MLP staging,355.567266,345.418527,1.029,T09,direct
+Training,Krea 2 BF16 LoRA,250 updates and one checkpoint,GPU placement through save,elapsed,s,resident BF16 and SM120,add MLP staging,365.399675,356.895429,1.024,T09,direct
+Training,Krea 2 BF16 LoRA,text attention,distinct shapes,count,shapes,exact lengths,buckets of 32,89,5,,T10,check
+Training,Krea 2 BF16 LoRA,45 synthetic tensors,optimizer update,median,ms,SM120 dispatcher,direct AdamW8bit op,4.580509,3.506584,1.306,T11,direct
+Training,Krea 2 BF16 LoRA,one serialized checkpoint,write,elapsed,s,across virtualization boundary,inside runtime,11.160551,1.346411,8.289,T12,observation
+Training,Krea 2 BF16 LoRA,one serialized checkpoint,revalidation,elapsed,s,across virtualization boundary,inside runtime,4.152639,0.662872,6.265,T12,observation
+Training,Krea 2 BF16 LoRA,one serialized checkpoint,write and revalidation,elapsed,s,across virtualization boundary,inside runtime,15.31319,2.009283,7.621,T12,observation
+VL,Qwen4-35B-A3B DF4,image input and 512 output tokens,first content,median,ms,baseline vision,optimized vision,372.209,204.996,1.816,X01,combined
+VL,Qwen4-35B-A3B DF4,image input and 512 output tokens,complete response,median,ms,baseline vision,optimized vision,1392.607,1227.338,1.135,X01,combined
+VL,Qwen4-35B-A3B DF4,video input and 512 output tokens,first content,median,ms,baseline vision,optimized vision,717.4205,489.3565,1.466,X01,combined
+VL,Qwen4-35B-A3B DF4,video input and 512 output tokens,complete response,median,ms,baseline vision,optimized vision,1889.936,1633.383,1.157,X01,combined
+VL,Qwen3-VL-4B-Instruct,RealWorldQA 765 replies,reply time,sum,s,HF BF16,5090gemm-VL Chat,191.3549,26.8898,7.116,X02,combined
+VL,Qwen3-VL-4B-Instruct,RealWorldQA 765 replies,exact match,rate,percent,HF BF16,5090gemm-VL Chat,71.634,69.6732,,X02,combined
+VL,Qwen3-VL-4B-Instruct,RealWorldQA 765 replies,allocated memory,peak,GiB,HF BF16,5090gemm-VL Chat,8.9351,4.3128,,X02,combined
+VL,Qwen3-VL-8B-Instruct,RealWorldQA 765 replies,reply time,sum,s,HF BF16,5090gemm-VL Chat,259.3861,44.494,5.830,X02,combined
+VL,Qwen3-VL-8B-Instruct,RealWorldQA 765 replies,exact match,rate,percent,HF BF16,5090gemm-VL Chat,69.281,68.6275,,X02,combined
+VL,Qwen3-VL-8B-Instruct,RealWorldQA 765 replies,allocated memory,peak,GiB,HF BF16,5090gemm-VL Chat,17.0634,8.3862,,X02,combined
+Diffusion,Krea 2 Turbo FP8,768x1024 8 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,40.487,25.11,1.612,X03,combined
+Diffusion,Krea 2 Turbo FP8,1024x1024 8 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,52.488,34.097,1.539,X03,combined
+Diffusion,Ideogram 4.6 ConvRot INT8,768x1024 12 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,30.93,24.337,1.271,X03,combined
+Diffusion,Ideogram 4.6 ConvRot INT8,1024x1024 12 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,37.075,30.612,1.211,X03,combined
+Diffusion,Ideogram 4.6 merged BF16,768x1024 12 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,51.024,36.707,1.390,X03,combined
+Diffusion,Ideogram 4.6 merged BF16,1024x1024 12 steps,12 renders with PNG save,sum,s,ComfyUI default,SM120 pipeline,66.658,47.583,1.401,X03,combined
+Training,Krea 2 BF16 LoRA,250 updates and one checkpoint,training interval,elapsed,s,40 percent CPU offload,resident BF16 and SM120,666.8536,365.3997,1.825,X04,combined
+Training,Krea 2 BF16 LoRA,250 updates and one checkpoint,training interval,elapsed,s,40 percent CPU offload,plus MLP reuse,666.8536,356.8954,1.868,X04,combined
+Training,Krea 2 BF16 LoRA,250 updates and one checkpoint,training interval,elapsed,s,40 percent CPU offload,plus text bucketing optimizer and checkpoint I/O,666.8536,312.1354,2.136,X04,combined
+Training,Krea 2 BF16 LoRA,250 updates and one checkpoint,interval with reload validation,elapsed,s,40 percent CPU offload,combined optimizations,670.5864,312.7071,2.144,X04,combined
